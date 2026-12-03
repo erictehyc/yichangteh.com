@@ -5,7 +5,8 @@ import { z } from "zod";
 import { ContactFormSchema } from "./emailSchema";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const INBOX = "hello@yichangteh.com";
+const SENDER = "hello@yichangteh.com"; // must stay on the Resend-verified domain
+const INBOX = "eric_tyc@hotmail.com";
 
 type ContactFormInputs = z.infer<typeof ContactFormSchema>;
 
@@ -22,7 +23,7 @@ export const sendEmail = async (data: ContactFormInputs) => {
 
   try {
     const { data: sent, error } = await resend.emails.send({
-      from: `yichangteh.com contact form <${INBOX}>`,
+      from: `yichangteh.com contact form <${SENDER}>`,
       to: [INBOX],
       replyTo: email,
       subject: `New message from ${name}`,
