@@ -11,6 +11,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "@radix-ui/react-label": "^2.1.7",
+    "@react-email/components": "^0.0.41",
     "@react-icons/all-files": "^4.1.0",
     "@tabler/icons-react": "^3.33.0",
     "class-variance-authority": "^0.7.1",

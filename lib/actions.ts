@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { Resend } from "resend";
 import { z } from "zod";
 import { ContactFormSchema } from "./emailSchema";
+import { ContactEmailTemplate } from "@/email/ContactEmailTemplate";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const SENDER = "hello@yichangteh.com"; // must stay on the Resend-verified domain
@@ -25,9 +26,8 @@ function rateLimited(ip: string) {
 
 type ContactFormInputs = z.infer<typeof ContactFormSchema>;
 
-// The owner email carries the visitor's content. The visitor only ever gets a
-// fixed confirmation with none of their input in it, so the form can't be used
-// to send someone else arbitrary text.
+// The confirmation echoes the visitor's name and message (React escapes it).
+// The honeypot and rate limit are what stop the form being used as a relay.
 export const sendEmail = async (data: ContactFormInputs) => {
   const result = ContactFormSchema.safeParse(data);
 
@@ -70,11 +70,9 @@ export const sendEmail = async (data: ContactFormInputs) => {
       from: `Yi Chang (Eric) Teh <${SENDER}>`,
       to: [email],
       replyTo: INBOX,
-      subject: "Thanks for getting in touch",
-      text:
-        "Hi there,\n\n" +
-        "Thanks for reaching out through yichangteh.com. I've received your message and will get back to you as soon as I can.\n\n" +
-        "Best regards,\nYi Chang (Eric) Teh\nhttps://www.yichangteh.com",
+      subject: "Thank you for reaching out!",
+      react: await ContactEmailTemplate({ name, email, message }),
+      text: `Hi ${name},\n\nThank you for reaching out, your message below has been received:\n\n"${message}"\n\nI will get back to you at ${email} as soon as possible.\n\nKind regards,\nYi Chang (Eric)`,
     })
     .catch(() => undefined);
 };
