@@ -34,18 +34,29 @@ export default function Form() {
 
     if (result?.error) {
       toast.error(
-        `An error occurred! Please email me directly at hello@yichangteh.com.`
+        result.error.startsWith("Too many")
+          ? `${result.error}.`
+          : `An error occurred! Please email me directly at hello@yichangteh.com.`
       );
       return;
     }
 
-    toast.success(`Thanks! Your message has been sent.`);
+    toast.success(`Thanks! Your message has been sent. Check your inbox for a confirmation.`);
     reset();
   };
 
   return (
     <div className="shadow-input mx-auto w-full max-w-md rounded-none bg-white p-4 md:rounded-2xl md:p-8 dark:bg-black">
       <form className="my-8" onSubmit={handleSubmit(processFormData)}>
+        {/* Honeypot: off-screen and skipped by keyboard and screen readers */}
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-px w-px opacity-0"
+          {...register("website")}
+        />
         <LabelInputContainer className="mb-4">
           <Label htmlFor="name">Name</Label>
           <Input

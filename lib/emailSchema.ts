@@ -13,6 +13,8 @@ export const ContactFormSchema = z.object({
     .string()
     .min(1, { message: "Message is required" })
     .max(1000, { message: "Message must be less than 1000 characters" }),
+  // Honeypot: hidden from people, so only bots fill it in.
+  website: z.string().optional(),
 });
 
 export type ContactFormSchemaType = z.infer<typeof ContactFormSchema>;
