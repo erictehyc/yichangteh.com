@@ -3,33 +3,32 @@
 import { Resend } from "resend";
 import { z } from "zod";
 import { ContactFormSchema } from "./emailSchema";
-import { ContactEmailTemplate } from "@/email/ContactEmailTemplate";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+const INBOX = "hello@yichangteh.com";
 
 type ContactFormInputs = z.infer<typeof ContactFormSchema>;
 
+// Only ever emails the site owner. The visitor's address goes in replyTo,
+// never in `to`, so the form can't be used to send mail to third parties.
 export const sendEmail = async (data: ContactFormInputs) => {
   const result = ContactFormSchema.safeParse(data);
 
   if (!result.success) {
-    return {
-      error: result.error.format(),
-    };
+    return { error: "Invalid form data" };
   }
 
-  try {
-    const { name, email, message } = result.data;
+  const { name, email, message } = result.data;
 
-    const { data, error } = await resend.emails.send({
-      from: "Yi Chang (Eric) <hello@yichangteh.com>",
-      to: [email],
-      bcc: "hello@yichangteh.com",
-      subject: "Thank you for reaching out!",
-      react: await ContactEmailTemplate({ name, email, message }),
-      text: `Hello, ${name}!\n\nThank you for reaching out, your message below has been received:\n\n"${message}"\n\nI will get back to you at ${email} as soon as possible.\n\nBest regards,\nYi Chang (Eric)`,
+  try {
+    const { data: sent, error } = await resend.emails.send({
+      from: `yichangteh.com contact form <${INBOX}>`,
+      to: [INBOX],
+      replyTo: email,
+      subject: `New message from ${name}`,
+      text: `From: ${name} <${email}>\n\n${message}`,
     });
-    if (!data || error) {
+    if (!sent || error) {
       throw new Error(error?.message || "Failed to send email");
     }
   } catch (error) {

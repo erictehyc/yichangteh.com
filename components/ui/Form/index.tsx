@@ -27,32 +27,22 @@ export default function Form() {
     },
   });
 
-//   const wait = (seconds) => {
-//     return new Promise((resolve) => {
-//       setTimeout(resolve, seconds * 1000);
-//     });
-//   };
-
   const processFormData = async (
     formData: z.infer<typeof ContactFormSchema>
   ) => {
     const result = await sendEmail(formData);
-    // console.log('on submit.', {formData})
-    //    await wait(3);
-    //     console.log('on submit done.')
 
     if (result?.error) {
       toast.error(
-        `An error occurered! Please shoot me a message at hello@yichangteh.com.`
+        `An error occurred! Please email me directly at hello@yichangteh.com.`
       );
       return;
     }
 
-    toast.success(`Email sent successfully!`);
+    toast.success(`Thanks! Your message has been sent.`);
     reset();
   };
 
-  console.log("Form is submitting:", isSubmitting);
   return (
     <div className="shadow-input mx-auto w-full max-w-md rounded-none bg-white p-4 md:rounded-2xl md:p-8 dark:bg-black">
       <form className="my-8" onSubmit={handleSubmit(processFormData)}>

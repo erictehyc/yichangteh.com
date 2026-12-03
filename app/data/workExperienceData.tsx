@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const textClass =
   "text-base font-normal text-neutral-800 md:text-sm dark:text-neutral-200";
 
@@ -112,18 +114,20 @@ export const workExperienceData = [
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <img
+          <Image
             src="/images/bukku-store.png"
             alt="Bukku Store"
             width={500}
             height={500}
+            sizes="(min-width: 768px) 30vw, 45vw"
             className={imageClass}
           />
-          <img
+          <Image
             src="/images/pricing-plans.png"
             alt="Bukku pricing plans"
             width={500}
             height={500}
+            sizes="(min-width: 768px) 30vw, 45vw"
             className={imageClass}
           />
         </div>

@@ -34,18 +34,17 @@ const Hero = () => {
           />
           <div className="flex justify-center relative my-20 z-10">
             <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-              {/* <h2 className="uppercase text-center text-base text-blue-100 max-w-[50vw] tracking-widest">
-                Hi, I&apos;m <strong>Yi Chang Teh</strong> ✨
-              </h2> */}
-              <TextGenerateEffect
-                className="text-center text-[40px] md:text-5xl lg:text-6xl"
-                words="Hi, I am Yi Chang Teh"
-                // words="I build accessible and engaging web experiences"
-              />
-              
+              <h1 className="sr-only">Yi Chang (Eric) Teh, Full Stack Engineer</h1>
+              <div aria-hidden="true">
+                <TextGenerateEffect
+                  className="text-center text-[40px] md:text-5xl lg:text-6xl"
+                  words="Hi, I am Yi Chang (Eric) Teh"
+                />
+              </div>
+
               <p className="text-center mt-4">
-                I&apos;m a software engineer who loves building engaging and
-                user-friendly frontend experiences that just make sense.
+                I&apos;m a full stack engineer who takes web products from user
+                problem to release, with React, Next.js, TypeScript and Node.js.
               </p>
               <a href="#contact" className="mt-12 md:mt-4">
                 <MagicButton

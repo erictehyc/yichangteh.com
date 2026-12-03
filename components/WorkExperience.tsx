@@ -6,10 +6,10 @@ const WorkExperience = () => {
   return (
     <section id="work-experience" className="py-4">
 
-      <h1 className="heading">
+      <h2 className="heading">
         My&nbsp;
         <span className="text-purple-300">Work Experience</span>
-      </h1>
+      </h2>
 
     <Timeline data={workExperienceData}/>
     </section>
